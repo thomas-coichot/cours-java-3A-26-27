@@ -2,9 +2,9 @@ package fr.decode.app;
 
 import fr.decode.app.interfaces.Notification;
 import fr.decode.app.models.*;
+import fr.decode.app.tp5.ListeChainee;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class Main {
     static void main(String[] args) {
@@ -100,11 +100,33 @@ public class Main {
         // estPalindrome("ressasser");
 
 
-        int[] inverse = inverser(new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10});
+        //int[] inverse = inverser(new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10});
 
-        for(int i : inverse){
+        /*for(int i : inverse){
             System.out.println(i);
+        }*/
+
+
+        ListeChainee<Integer> liste = new ListeChainee<>();
+        liste.ajouterEnFin(1);
+        liste.ajouterEnFin(2);
+        liste.ajouterEnFin(3);
+        liste.ajouterEnFin(4);
+        liste.ajouterEnFin(5);
+        liste.ajouterEnFin(6);
+        liste.ajouterEnFin(7);
+        liste.ajouterEnFin(8);
+        liste.ajouterEnFin(9);
+
+        liste.inverser();
+
+        for(int i = 0; i < liste.getTaille(); i++){
+            System.out.println(liste.get(i));
         }
+
+        System.out.println(liste.milieu());
+
+
 
     }
 
@@ -183,6 +205,56 @@ public class Main {
         return t;
 
     }
+
+    static int evalNPI(String expr) {
+        Deque<Integer> p = new ArrayDeque<>();
+        System.out.println("Expression : " + expr);
+        System.out.println("Pile au départ : " + afficherPile(p));
+        System.out.println("--------------------------------------------");
+
+        for (String tok : expr.split(" ")) {
+            System.out.println("Jeton lu : '" + tok + "'");
+            switch (tok) {
+                case "+", "-", "*", "/" -> {
+                    int b = p.pop(); // sommet de la pile = opérande de droite
+                    System.out.println("  pop  -> " + b + "   | pile : " + afficherPile(p));
+                    int a = p.pop(); // élément suivant = opérande de gauche
+                    System.out.println("  pop  -> " + a + "   | pile : " + afficherPile(p));
+                    int r = switch (tok) {
+                        case "+" -> a + b;
+                        case "-" -> a - b;
+                        case "*" -> a * b;
+                        default  -> a / b;
+                    };
+                    System.out.println("  calcul : " + a + " " + tok + " " + b + " = " + r);
+                    p.push(r);
+                    System.out.println("  push -> " + r + "   | pile : " + afficherPile(p));
+                }
+                default -> {
+                    int v = Integer.parseInt(tok);
+                    p.push(v);
+                    System.out.println("  push -> " + v + "   | pile : " + afficherPile(p));
+                }
+            }
+            System.out.println("--------------------------------------------");
+        }
+
+        int resultat = p.pop();
+        System.out.println("Résultat final (pop) : " + resultat + " | pile : " + afficherPile(p));
+        return resultat;
+    }
+
+    // Affiche la pile de la base (gauche) vers le sommet (droite)
+    static String afficherPile(Deque<Integer> p) {
+        StringBuilder sb = new StringBuilder("[");
+        var it = p.descendingIterator();
+        while (it.hasNext()) {
+            sb.append(it.next());
+            if (it.hasNext()) sb.append(", ");
+        }
+        return sb.append("]  <- sommet").toString();
+    }
+
 
 
 }
