@@ -3,6 +3,7 @@ package fr.decode.app;
 import fr.decode.app.interfaces.Notification;
 import fr.decode.app.models.*;
 import fr.decode.app.tp5.ListeChainee;
+import fr.decode.app.tp5.Noeud;
 
 import java.util.*;
 
@@ -121,10 +122,14 @@ public class Main {
         liste.inverser();
 
         for(int i = 0; i < liste.getTaille(); i++){
-            System.out.println(liste.get(i));
+            //System.out.println(liste.get(i));
         }
 
-        System.out.println(liste.milieu());
+
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+
+        //System.out.println(liste.milieu());
+
 
 
 
