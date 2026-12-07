@@ -9,9 +9,8 @@ Les corrections Java déjà présentes sont regroupées dans `src/fr/decode/app`
 | 4 — Tableaux | `tp4` | `Tableaux.inverser` |
 | 5 — Listes chaînées | `tp5` | `ListeChainee` et `Noeud` |
 | 6 — Piles et files | `tp6` | `Piles.evalNPI` |
+| 8 — Arbres binaires | `tp8` | `Noeud` : insertion, recherche et parcours |
 
-Les autres exercices du support ne sont pas encore implémentés dans ce dépôt.
-Les exemples généraux du cours restent dans les autres packages.
 
 Pour compiler avec un JDK 17 ou supérieur depuis la racine :
 

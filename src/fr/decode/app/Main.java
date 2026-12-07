@@ -1,14 +1,8 @@
 package fr.decode.app;
 
-import fr.decode.app.interfaces.Notification;
-import fr.decode.app.models.*;
-import fr.decode.app.tp1.*;
 import fr.decode.app.tp5.ListeChainee;
 
-import java.util.*;
-
-import static fr.decode.app.tp3.Recursivite.*;
-import static fr.decode.app.tp4.Tableaux.*;
+import java.util.PriorityQueue;
 
 public class Main {
     static void main(String[] args) {
