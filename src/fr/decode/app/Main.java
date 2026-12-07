@@ -2,10 +2,13 @@ package fr.decode.app;
 
 import fr.decode.app.interfaces.Notification;
 import fr.decode.app.models.*;
+import fr.decode.app.tp1.*;
 import fr.decode.app.tp5.ListeChainee;
-import fr.decode.app.tp5.Noeud;
 
 import java.util.*;
+
+import static fr.decode.app.tp3.Recursivite.*;
+import static fr.decode.app.tp4.Tableaux.*;
 
 public class Main {
     static void main(String[] args) {
@@ -134,133 +137,6 @@ public class Main {
 
 
     }
-
-    static long factorielle(int n, int depth) {
-        if (n <= 1) {              // cas de base : on s'arrête
-            return 1;
-        }
-        System.out.println("Calcul de factorielle(" + n + "), profondeur : " + depth);
-        return n * factorielle(n - 1, depth + 1); // cas récursif
-    }
-
-    static long fib(int n) {
-        if (n < 2) return n;
-        System.out.println("Calcul de fib(" + n + ")");
-        return fib(n - 1) + fib(n - 2);
-    }
-
-    static long fibMemo(int n, long[] memo) {
-        if (n < 2) return n;
-        if (memo[n] != 0) return memo[n];
-        System.out.println("Calcul de fib(" + n + ")");
-        memo[n] = fibMemo(n - 1, memo) + fibMemo(n - 2, memo);
-        return memo[n];
-    }
-
-    static int sommeChiffres(int n) {
-        if (n < 10) return n;
-
-        System.out.println("Calcul de sommeChiffres(" + n + ")");
-
-        return n % 10 + sommeChiffres(n / 10);
-    }
-
-    static long puissance(long x, int n) {
-        if (n == 0) {
-            return 1;
-        }
-
-        long moitie = puissance(x, n / 2);
-
-        if (n % 2 == 0) {
-            return moitie * moitie;
-        }
-
-        return x * moitie * moitie;
-
-    }
-
-    static boolean estPalindrome(String s) {
-
-        System.out.println("Vérification de estPalindrome(" + s + ")");
-
-        if (s.length() <= 1) {
-            return true;
-        }
-
-        if (s.charAt(0) != s.charAt(s.length() - 1)) {
-            return false;
-        }
-
-        return estPalindrome(s.substring(1, s.length() - 1));
-    }
-
-    static int[] inverser(int[] t){
-        int g = 0;
-        int d = t.length -1;
-        while (g < d){
-            System.out.println("Inversion des éléments " + g + " et " + d);
-            int tmp = t[g];
-            t[g] = t[d];
-            t[d] = tmp;
-            g++;
-            d--;
-        }
-
-        return t;
-
-    }
-
-    static int evalNPI(String expr) {
-        Deque<Integer> p = new ArrayDeque<>();
-        System.out.println("Expression : " + expr);
-        System.out.println("Pile au départ : " + afficherPile(p));
-        System.out.println("--------------------------------------------");
-
-        for (String tok : expr.split(" ")) {
-            System.out.println("Jeton lu : '" + tok + "'");
-            switch (tok) {
-                case "+", "-", "*", "/" -> {
-                    int b = p.pop(); // sommet de la pile = opérande de droite
-                    System.out.println("  pop  -> " + b + "   | pile : " + afficherPile(p));
-                    int a = p.pop(); // élément suivant = opérande de gauche
-                    System.out.println("  pop  -> " + a + "   | pile : " + afficherPile(p));
-                    int r = switch (tok) {
-                        case "+" -> a + b;
-                        case "-" -> a - b;
-                        case "*" -> a * b;
-                        default  -> a / b;
-                    };
-                    System.out.println("  calcul : " + a + " " + tok + " " + b + " = " + r);
-                    p.push(r);
-                    System.out.println("  push -> " + r + "   | pile : " + afficherPile(p));
-                }
-                default -> {
-                    int v = Integer.parseInt(tok);
-                    p.push(v);
-                    System.out.println("  push -> " + v + "   | pile : " + afficherPile(p));
-                }
-            }
-            System.out.println("--------------------------------------------");
-        }
-
-        int resultat = p.pop();
-        System.out.println("Résultat final (pop) : " + resultat + " | pile : " + afficherPile(p));
-        return resultat;
-    }
-
-    // Affiche la pile de la base (gauche) vers le sommet (droite)
-    static String afficherPile(Deque<Integer> p) {
-        StringBuilder sb = new StringBuilder("[");
-        var it = p.descendingIterator();
-        while (it.hasNext()) {
-            sb.append(it.next());
-            if (it.hasNext()) sb.append(", ");
-        }
-        return sb.append("]  <- sommet").toString();
-    }
-
-
 
 }
 

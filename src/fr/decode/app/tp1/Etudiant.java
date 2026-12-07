@@ -1,6 +1,4 @@
-package fr.decode.app.models;
-
-import fr.decode.app.Utils;
+package fr.decode.app.tp1;
 
 import java.util.Arrays;
 import java.util.Objects;

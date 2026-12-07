@@ -1,7 +1,5 @@
 package fr.decode.app.tp1;
 
-import fr.decode.app.models.Etudiant;
-
 public class TP1 {
     public static void main(String[] args) {
         Etudiant[] etudiants = {

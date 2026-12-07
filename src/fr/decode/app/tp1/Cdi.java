@@ -1,4 +1,4 @@
-package fr.decode.app.models;
+package fr.decode.app.tp1;
 
 public class Cdi extends Employe{
     private double fixe;

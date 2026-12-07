@@ -1,4 +1,4 @@
-package fr.decode.app;
+package fr.decode.app.tp1;
 
 public class Utils {
     public static double moyenne(int[] notes) {
