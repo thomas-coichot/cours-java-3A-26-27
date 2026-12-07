@@ -17,3 +17,14 @@ Pour compiler avec un JDK 17 ou supérieur depuis la racine :
 ```sh
 javac -d out $(find src -name '*.java')
 ```
+
+Pour exécuter tous les exemples, ou uniquement ceux d'un TP :
+
+```sh
+java -cp out fr.decode.app.Main
+java -cp out fr.decode.app.Main tp8
+```
+
+Les choix sont `tp1`, `tp3`, `tp4`, `tp5`, `tp6` et `tp8`. Chaque classe
+`ExemplesTP...` peut aussi être lancée directement depuis l'IDE ou avec Java,
+par exemple `java -cp out fr.decode.app.tp5.ExemplesTP5`.
